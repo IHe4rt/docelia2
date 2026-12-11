@@ -1,0 +1,19 @@
+{% if not request.COOKIES.aviso_cookies %}
+  <aside class="aviso-cookies" aria-labelledby="aviso-cookies-titulo">
+    <div class="aviso-cookies__conteudo cartao">
+      <div class="aviso-cookies__texto">
+        <h2 class="aviso-cookies__titulo" id="aviso-cookies-titulo">Uso de cookies</h2>
+        <p>
+          O cookie essencial <strong>csrftoken</strong> protege os formulários. O cookie
+          <strong>aviso_cookies</strong> lembra sua escolha por até seis meses. Dados pessoais não são armazenados em cookies.
+        </p>
+      </div>
+      <form method="post" action="{% url 'responder_cookies' %}" class="aviso-cookies__botoes" data-cookie-consent>
+        {% csrf_token %}
+        <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+        <button class="btn" name="resposta" value="sim">Aceitar</button>
+        <button class="btn btn--secundario" name="resposta" value="nao">Recusar</button>
+      </form>
+    </div>
+  </aside>
+{% endif %}

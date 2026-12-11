@@ -1,0 +1,17 @@
+<dialog id="carrinho-painel" class="carrinho-painel" aria-labelledby="carrinho-painel-titulo">
+  <div class="carrinho-painel__notificacoes" aria-label="Notificações do carrinho"></div>
+  <button type="button" class="botao-carrinho carrinho-painel__alternar" data-carrinho-alternar aria-label="Fechar carrinho" title="Fechar carrinho">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+      <circle cx="10" cy="20" r="1.25"></circle>
+      <circle cx="18" cy="20" r="1.25"></circle>
+    </svg>
+  </button>
+  <header class="carrinho-painel__cabecalho">
+    <h2 id="carrinho-painel-titulo">Seu carrinho</h2>
+    <button type="button" class="carrinho-painel__fechar" data-carrinho-fechar aria-label="Fechar carrinho">&times;</button>
+  </header>
+  <div id="carrinho-painel-conteudo" class="carrinho-painel__conteudo">
+    {% include "loja/partials/_carrinho_painel_conteudo.html" with itens=cart_panel_items total=cart_panel_total form=cart_panel_form %}
+  </div>
+</dialog>

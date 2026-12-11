@@ -1,0 +1,31 @@
+<div id="enderecos-conteudo">
+  <h2>Endereços salvos</h2>
+  <p>Adicione e atualize seus locais de entrega.</p>
+  <a href="{% url 'endereco_adicionar' %}" class="btn btn--secundario">Adicionar endereço</a>
+  {% if enderecos %}
+    <ul>
+      {% for endereco in enderecos %}
+        <li data-endereco-salvo="{{ endereco.pk }}">
+          <strong>{{ endereco.apelido }}</strong>
+          {% if endereco.padrao %}<span class="endereco-opcao__padrao">Padrão</span>{% endif %}
+          <br>
+          <span class="suave">{{ endereco.endereco }} · {{ endereco.get_zona_display }}</span>
+          <div class="acoes-encomenda">
+            <a href="{% url 'endereco_editar' endereco.pk %}" class="btn btn--secundario">Alterar</a>
+            <form
+              method="post"
+              action="{% url 'endereco_remover' endereco.pk %}"
+              data-async-account-form
+              data-account-target="enderecos-conteudo"
+            >
+              {% csrf_token %}
+              <button type="submit" class="btn btn--secundario">Remover</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Você ainda não tem endereços salvos.</p>
+  {% endif %}
+</div>

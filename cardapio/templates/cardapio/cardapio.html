@@ -1,0 +1,64 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Cardápio · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <header class="cardapio-cabecalho">
+      <span class="secao__sobretitulo">Feito para adoçar seu dia</span>
+      <h1>Cardápio</h1>
+      <p class="suave">{{ produtos|length }} delícia{{ produtos|length|pluralize }}{% if categoria %} nesta categoria{% endif %}, {% if produtos|length == 1 %}preparada{% else %}preparadas{% endif %} com afeto e ingredientes selecionados.</p>
+    </header>
+
+    <nav class="filtros" aria-label="Filtrar por categoria">
+      <a href="{% url 'cardapio' %}" {% if not categoria %}class="ativo"{% endif %}>Todos</a>
+      {% for valor, nome in categorias %}
+        <a href="{% url 'cardapio' %}?categoria={{ valor }}" {% if categoria == valor %}class="ativo"{% endif %}>{{ nome }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="grade">
+      {% for produto in produtos %}
+        <article class="cartao cartao--produto{% if not produto.disponivel %} cartao--esgotado{% endif %}">
+          <div class="cartao__img{% if produto.imagem %} cartao__img--foto{% endif %}">
+            {% if produto.imagem %}
+              <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+            {% else %}
+              {# sem foto enviada: usa a ilustração da categoria (static/img/<categoria>.svg) #}
+              <img src="{% static 'img/'|add:produto.categoria|add:'.svg' %}?v=2" alt="">
+            {% endif %}
+          </div>
+          <h3>{{ produto.nome }}</h3>
+          <p class="cartao__sabores">
+            <strong>Sabores:</strong>
+            {% if produto.descricao %}{{ produto.descricao }}{% else %}Não cadastrados.{% endif %}
+          </p>
+          <p class="cartao__categoria">{{ produto.get_categoria_display }}</p>
+          <p class="preco">{{ produto.preco_formatado }} <small>por {{ produto.unidade }}</small></p>
+          {% if produto.so_sao_joao %}<span class="selo">Só em maio e junho</span>{% endif %}
+          {% if not produto.disponivel %}<span class="selo selo--neutro">Em falta</span>{% endif %}
+          {% if produto.disponivel and produto.categoria == "festa" %}
+            <a class="btn cartao__pedido" href="{% url 'encomenda' %}?produto={{ produto.pk }}">Encomendar bolo personalizado</a>
+          {% elif produto.disponivel %}
+            <form method="post" action="{% url 'carrinho' %}" class="cartao__compra" data-cart-panel-form>
+              {% csrf_token %}
+              <input type="hidden" name="acao" value="adicionar">
+              <input type="hidden" name="produto" value="{{ produto.pk }}">
+              <label class="cartao__quantidade">
+                <span>Qtd.</span>
+                <input type="number" name="quantidade" value="1" min="1" max="50" aria-label="Quantidade de {{ produto.nome }}">
+              </label>
+              <button type="submit" class="btn">+ Carrinho</button>
+            </form>
+          {% endif %}
+        </article>
+      {% empty %}
+        <p>Nenhum produto nesta categoria.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

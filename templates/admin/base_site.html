@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{# Admin com a cara da Doce Lia: cores e fontes vêm de static/css/tokens.css (o mesmo do site). #}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Doce Lia · Administração{% endblock %}
+
+{# O DS não tem tema escuro: tira o CSS e o script do modo escuro do admin. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="icon" href="{% static 'img/logo.svg' %}?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}?v=2">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% static 'img/logo.svg' %}?v=2" alt="" width="36" height="36">
+    <span>Doce Lia · Administração</span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

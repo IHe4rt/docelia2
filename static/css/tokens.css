@@ -1,0 +1,42 @@
+/* tokens.css · as decisões de design da Doce Lia (cores, fontes, espaços, formas)
+   Fonte única: o site (ds.css) e o admin (admin.css) leem daqui. */
+
+/* ---------- 1. Tokens: as decisões de design ---------- */
+:root {
+  /* cores */
+  --cor-principal: #922B3E;        /* cereja: cabeçalhos, títulos e ações */
+  --cor-principal-escura: #681C2D; /* vinho: estados de interação */
+  --cor-principal-clara: #F7E5E5;  /* rosa suave: áreas de apoio */
+  --cor-destaque: #E8A6A1;         /* rosa queimado: detalhes e chamadas */
+  --cor-fundo: #FFF8F5;            /* porcelana rosada */
+  --cor-superficie: #FFFFFF;       /* cartões e formulários */
+  --cor-texto: #3E292D;            /* ameixa escuro para leitura */
+  --cor-texto-suave: #806C70;      /* texto de apoio */
+  --cor-borda: #EBD8D8;            /* linhas suaves */
+  --cor-sucesso: #2E7D4F;
+  --cor-erro: #B3261E;
+
+  /* tipografia */
+  --fonte-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --fonte-texto: "Nunito", "Segoe UI", Arial, sans-serif;
+  --texto-p: 0.9rem;
+  --texto-m: 1rem;
+  --texto-g: 1.25rem;
+  --titulo-m: 2rem;
+  --titulo-g: 3rem;
+
+  /* espaços (sempre múltiplos de 4px) */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-6: 24px;
+  --esp-8: 32px;
+  --esp-12: 48px;
+
+  /* formas */
+  --raio: 20px;
+  --raio-pilula: 999px;
+  --sombra: 0 10px 28px rgba(104, 28, 45, 0.09);
+  --largura-max: 1160px;
+}

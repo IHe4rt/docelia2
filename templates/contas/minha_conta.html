@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minha conta · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <h1>Minha conta</h1>
+    <div class="conta-layout">
+      <section class="cartao conta-layout__bloco">
+        <h2>Seus dados</h2>
+        {% include "contas/partials/_perfil_form.html" %}
+        <p><a href="{% url 'alterar_senha' %}">Alterar senha</a></p>
+      </section>
+
+      <section class="cartao conta-layout__bloco">
+        {% include "contas/partials/_enderecos.html" %}
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

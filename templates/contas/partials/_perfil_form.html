@@ -1,0 +1,14 @@
+<div id="perfil-form-conteudo">
+  <form method="post" class="form" data-async-account-form data-account-target="perfil-form-conteudo">
+    {% csrf_token %}
+    <input type="hidden" name="acao" value="perfil">
+    {% for campo in perfil_form %}
+      <div class="campo">
+        {{ campo.label_tag }}
+        {{ campo }}
+        {{ campo.errors }}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn">Salvar dados</button>
+  </form>
+</div>

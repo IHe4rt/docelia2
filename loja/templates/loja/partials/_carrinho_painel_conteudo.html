@@ -1,0 +1,57 @@
+{% if itens %}
+  <ul class="carrinho-painel__itens">
+    {% for item in itens %}
+      <li class="carrinho-painel__item">
+        <div class="carrinho-painel__produto">
+          <strong>{{ item.produto.nome }}</strong>
+          <span>{{ item.qtd }} × R$ {{ item.produto.preco|floatformat:2 }}</span>
+          <span>Subtotal: R$ {{ item.subtotal|floatformat:2 }}</span>
+        </div>
+        <form method="post" action="{% url 'carrinho' %}" class="carrinho-painel__editar" data-cart-panel-form data-preservar-encomenda>
+          {% csrf_token %}
+          <input type="hidden" name="acao" value="atualizar">
+          <input type="hidden" name="produto" value="{{ item.produto.pk }}">
+          <label>
+            <span>Quantidade</span>
+            <input type="number" name="quantidade" value="{{ item.qtd }}" min="1" max="50">
+          </label>
+          <label>
+            <span>Sabor</span>
+            <input type="text" name="sabor" value="{{ item.sabor }}" maxlength="50">
+          </label>
+          <button type="submit" class="btn btn--secundario">Salvar item</button>
+        </form>
+        <form method="post" action="{% url 'carrinho' %}" data-cart-panel-form data-preservar-encomenda>
+          {% csrf_token %}
+          <input type="hidden" name="acao" value="remover">
+          <input type="hidden" name="produto" value="{{ item.produto.pk }}">
+          <button type="submit" class="carrinho-painel__remover">Remover</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <p class="carrinho-painel__total"><strong>Total dos produtos</strong><strong>R$ {{ total|floatformat:2 }}</strong></p>
+  <a href="{% url 'cardapio' %}" class="btn btn--secundario carrinho-painel__adicionar">Adicionar mais produtos</a>
+
+  <form method="post" action="{% url 'carrinho' %}" class="carrinho-painel__checkout" data-cart-panel-form>
+    {% csrf_token %}
+    <input type="hidden" name="acao" value="finalizar">
+    <h3>Finalizar encomenda</h3>
+    {% if form.non_field_errors %}
+      {% for erro in form.non_field_errors %}
+        <div class="alerta alerta--erro">{{ erro }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% include "loja/partials/_encomenda_campos.html" with form=form omitir_itens=True id_prefix="painel" %}
+
+    <div class="carrinho-painel__acoes">
+      <button type="submit" class="btn">Finalizar encomenda</button>
+      <button type="submit" name="acao" value="esvaziar" class="btn btn--secundario" formnovalidate>Esvaziar carrinho</button>
+    </div>
+  </form>
+{% else %}
+  <p>Seu carrinho está vazio.</p>
+  <a href="{% url 'cardapio' %}" class="btn carrinho-painel__adicionar">Ver cardápio</a>
+{% endif %}

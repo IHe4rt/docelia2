@@ -1,0 +1,59 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+{% load static %}
+
+{% block conteudo %}
+<section class="hero">
+  <div class="container">
+    <div class="hero__conteudo">
+      <span class="hero__sobretitulo"><span aria-hidden="true">✦</span> Do forno da Dona Lia</span>
+      <h1>Um doce carinho <em>em cada pedaço.</em></h1>
+      <p class="hero__descricao">Receitas de família, ingredientes escolhidos com afeto e aquele sabor que transforma qualquer dia em ocasião especial.</p>
+      <div class="hero__acoes">
+        <a class="btn" href="{% url 'cardapio' %}">Descobrir o cardápio <span aria-hidden="true">→</span></a>
+        <a class="btn btn--secundario" href="{% url 'encomenda' %}">Fazer uma encomenda</a>
+      </div>
+      <p class="hero__assinatura"><span aria-hidden="true">♡</span> Feito à mão, fresquinho e com muito amor</p>
+    </div>
+    <figure class="hero__foto">
+      <img src="{% static 'img/hero-doces.jpg' %}" alt="Bolo artesanal de chocolate coberto com ganache e rosetas de chocolate">
+      <figcaption class="hero__foto-selo"><span aria-hidden="true">✦</span> Um pedacinho de felicidade</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <header class="secao__cabecalho">
+      <span class="secao__sobretitulo">Escolhidos com carinho</span>
+      <h2>Saindo do forno</h2>
+      <p class="suave">Nossos queridinhos, preparados artesanalmente para adoçar seu dia.</p>
+    </header>
+    <div class="grade">
+      {% for produto in destaques %}
+        <article class="cartao">
+          <div class="cartao__img{% if produto.imagem %} cartao__img--foto{% endif %}">
+            {% if produto.imagem %}
+              <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+            {% else %}
+              <img src="{% static 'img/'|add:produto.categoria|add:'.svg' %}?v=2" alt="">
+            {% endif %}
+          </div>
+          <h3>{{ produto.nome }}</h3>
+          <p class="preco">{{ produto.preco_formatado }} <small>/ {{ produto.unidade }}</small></p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao" style="padding-top:0">
+  <div class="container">
+    <div class="passos">
+      <article class="passos__item"><span>01</span><div><h3>Escolha</h3><p class="suave">Encontre seu doce favorito e conheça os sabores.</p></div></article>
+      <article class="passos__item"><span>02</span><div><h3>Encomende</h3><p class="suave">Prepare sua comemoração com a antecedência ideal.</p></div></article>
+      <article class="passos__item"><span>03</span><div><h3>Receba</h3><p class="suave">Retire na loja ou receba com todo cuidado.</p></div></article>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{# Ajuda: guia do professor E17 #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block titulo %}Doce Lia · Doces artesanais{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/logo.svg' %}?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/ds.css' %}?v=12">
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}?v=18">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="{% static 'js/site-animations.js' %}" defer></script>
+    <script src="{% static 'js/cart-checkout-draft.js' %}?v=2" defer></script>
+    <script src="{% static 'js/cart-drawer.js' %}?v=8" defer></script>
+    <script src="{% static 'js/scroll-restoration.js' %}?v=2" defer></script>
+    <script src="{% static 'js/checkout-address.js' %}?v=2" defer></script>
+    <script src="{% static 'js/telefone-mask.js' %}?v=2" defer></script>
+    <script src="{% static 'js/toast.js' %}?v=3" defer></script>
+    <script src="{% static 'js/async-actions.js' %}?v=5" defer></script>
+    {% if mostrar_confirmacao_pedido %}
+      <script src="{% static 'js/confirmacao-pedido.js' %}?v=1" defer></script>
+    {% endif %}
+  </head>
+  <body>
+    {% include "partials/_navbar.html" %}
+    <a class="botao-carrinho" href="{% url 'carrinho' %}" aria-label="Abrir carrinho" aria-haspopup="dialog" aria-controls="carrinho-painel" title="Abrir carrinho">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+        <circle cx="10" cy="20" r="1.25"></circle>
+        <circle cx="18" cy="20" r="1.25"></circle>
+      </svg>
+    </a>
+    {% include "partials/_carrinho_drawer.html" %}
+    {% include "partials/_aviso_cookies.html" %}
+    {% if messages %}
+      <div class="toast-container" aria-label="Notificações">
+        {% for mensagem in messages %}
+          <div class="toast toast--{{ mensagem.tags }}" role="{% if 'erro' in mensagem.tags or 'error' in mensagem.tags %}alert{% else %}status{% endif %}" aria-atomic="true">
+            <p class="toast__mensagem">{{ mensagem }}</p>
+            <button class="toast__fechar" type="button" aria-label="Fechar notificação">&times;</button>
+            <span class="toast__tempo" aria-hidden="true"></span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <main>
+      {% block conteudo %}{% endblock %}
+    </main>
+    {% include "partials/_footer.html" %}
+
+    
+  </body>
+</html>

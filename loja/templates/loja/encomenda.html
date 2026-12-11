@@ -1,0 +1,93 @@
+{# Ajuda: guia do professor E17 #}
+{% extends "base.html" %}
+
+{% block titulo %}Encomenda · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <h1>Fazer uma encomenda</h1>
+    <p>Bolo de festa: 3 dias antes (5 em maio e junho). Nunca para hoje.</p>
+
+    {# method="post": os dados vão no corpo da requisição, fora do endereço #}
+    <form method="post" class="form cartao">
+      {% csrf_token %}
+
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" value="{{ dados.nome }}" maxlength="100" placeholder="Cliente Teste" required>
+        <p class="ajuda">Use só dados fictícios.</p>
+      </div>
+
+      <div class="campo">
+        <label for="telefone">Telefone</label>
+        <input type="tel" id="telefone" name="telefone" value="{{ dados.telefone }}" placeholder="(00) 00000-0000" required>
+      </div>
+
+      <div class="campo">
+        <label for="data_entrega">Data de entrega</label>
+        <input type="date" id="data_entrega" name="data_entrega" value="{{ dados.data_entrega }}" required>
+      </div>
+
+      <div class="campo">
+        <label for="produto">Produto</label>
+        <select id="produto" name="produto" required>
+          {% for produto in produtos %}
+            <option value="{{ produto.id }}" {% if dados.produto == produto.id|stringformat:"d" %}selected{% endif %}>{{ produto.nome }} · {{ produto.preco_formatado }} / {{ produto.unidade }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="sabor">Sabor</label>
+        <input type="text" id="sabor" name="sabor" value="{{ dados.sabor }}" placeholder="Chocolate">
+      </div>
+
+      <div class="campo">
+        <label for="quantidade">Quantidade</label>
+        <input type="number" id="quantidade" name="quantidade" value="{{ dados.quantidade|default:'1' }}" min="1">
+      </div>
+
+      <div class="campo">
+        <label for="kg">Tamanho (só bolo de festa)</label>
+        <select id="kg" name="kg">
+          <option value="">—</option>
+          <option value="1" {% if dados.kg == "1" %}selected{% endif %}>1 kg</option>
+          <option value="1.5" {% if dados.kg == "1.5" %}selected{% endif %}>1,5 kg</option>
+          <option value="2" {% if dados.kg == "2" %}selected{% endif %}>2 kg</option>
+          <option value="3" {% if dados.kg == "3" %}selected{% endif %}>3 kg</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="forma">Entrega ou retirada</label>
+        <select id="forma" name="forma">
+          <option value="retirada" {% if dados.forma == "retirada" %}selected{% endif %}>Retirada na loja (sem taxa)</option>
+          <option value="entrega" {% if dados.forma == "entrega" %}selected{% endif %}>Entrega</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="zona">Zona (só na entrega)</label>
+        <select id="zona" name="zona">
+          <option value="">—</option>
+          <option value="1" {% if dados.zona == "1" %}selected{% endif %}>Zona 1 · R$ 6,00</option>
+          <option value="2" {% if dados.zona == "2" %}selected{% endif %}>Zona 2 · R$ 8,00</option>
+          <option value="3" {% if dados.zona == "3" %}selected{% endif %}>Zona 3 · R$ 10,00</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="endereco">Endereço (só na entrega)</label>
+        <input type="text" id="endereco" name="endereco" value="{{ dados.endereco }}" placeholder="Rua Fictícia, 10">
+      </div>
+
+      <p>
+        <label><input type="checkbox" name="sem_lactose" value="sim" {% if dados.sem_lactose %}checked{% endif %}> Sem lactose</label>
+      </p>
+
+      <button type="submit" class="btn">Enviar encomenda</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

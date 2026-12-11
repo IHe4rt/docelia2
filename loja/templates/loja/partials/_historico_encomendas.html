@@ -1,0 +1,38 @@
+<div id="historico-pedidos-conteudo">
+  {% if pedidos_historico %}
+    <div class="encomenda__historico-lista">
+      {% for registro in pedidos_historico %}
+        {% with pedido=registro.pedido %}
+          <article class="encomenda__historico-pedido">
+            <h3>Pedido #{{ pedido.pk }}</h3>
+            <p>
+              {{ pedido.criado_em|date:"d/m/Y" }} ·
+              {{ pedido.get_status_entrega_display }}
+            </p>
+            <ul>
+              {% for item in pedido.itens.all %}
+                <li>
+                  {{ item.quantidade }} × {{ item.produto.nome }}
+                  {% if item.kg %}({{ item.get_kg_display }}){% endif %}
+                  {% if item.sabor %}· {{ item.sabor }}{% endif %}
+                </li>
+              {% empty %}
+                <li>Este pedido não tem itens.</li>
+              {% endfor %}
+            </ul>
+            <form
+              method="post"
+              action="{% url 'repetir_pedido' pedido.pk %}"
+              {% if registro.repetir_no_carrinho %}data-cart-panel-form{% else %}data-repeat-party{% endif %}
+            >
+              {% csrf_token %}
+              <button type="submit" class="btn btn--secundario">Repetir pedido</button>
+            </form>
+          </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Você ainda não fez pedidos com esta conta.</p>
+  {% endif %}
+</div>

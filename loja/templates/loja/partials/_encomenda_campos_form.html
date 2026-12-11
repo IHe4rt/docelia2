@@ -1,0 +1,8 @@
+<div id="encomenda-campos">
+  {% if form.non_field_errors %}
+    {% for erro in form.non_field_errors %}
+      <div class="alerta alerta--erro">{{ erro }}</div>
+    {% endfor %}
+  {% endif %}
+  {% include "loja/partials/_encomenda_campos.html" with form=form id_prefix="encomenda" %}
+</div>

@@ -1,0 +1,35 @@
+{# Ajuda: ninguém #}
+{% extends "base.html" %}
+
+{% block titulo %}Entrar · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <div class="cartao form" style="margin: 0 auto;">
+      <h1>Entrar</h1>
+      <p class="suave">Acesse sua conta para facilitar suas encomendas.</p>
+      {% if form.errors %}
+        <div class="alerta alerta--erro">Usuário ou senha errados. Maiúscula e minúscula fazem diferença.</div>
+      {% endif %}
+      {% if next and user.is_authenticated %}
+        <div class="alerta">Sua conta não tem acesso a esta página.</div>
+      {% endif %}
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="campo">
+          <label for="id_username">Usuário</label>
+          <input type="text" name="username" id="id_username" autocomplete="username" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="id_password">Senha</label>
+          <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <p>Não tem conta? <a href="{% url 'cadastro' %}">Criar conta</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

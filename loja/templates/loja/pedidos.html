@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Pedidos · Doce Lia{% endblock %}
+
+{% block conteudo %}
+  {% include "loja/partials/_pedidos_painel.html" %}
+  <script src="{% static 'js/pedidos.js' %}?v=1" defer></script>
+{% endblock %}

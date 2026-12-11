@@ -1,0 +1,155 @@
+<section class="secao" id="pedidos-painel">
+  <div class="container pedidos-container">
+    <header class="pedidos-cabecalho">
+      <div>
+        <p class="pedidos-sobretitulo">Painel da loja</p>
+        <h1>Pedidos</h1>
+        <p class="suave">Olá, {{ user.username }}. Acompanhe as vendas e atualize os pedidos por aqui.</p>
+      </div>
+    </header>
+
+    <section class="pedidos-resumo" aria-label="Resumo das vendas">
+      <article class="pedidos-indicador pedidos-indicador--destaque">
+        <span class="pedidos-indicador__rotulo">Faturamento total</span>
+        <strong>R$ {{ total_vendas|floatformat:2 }}</strong>
+        <span class="pedidos-indicador__nota">Soma dos pedidos cadastrados</span>
+      </article>
+      <article class="pedidos-indicador">
+        <span class="pedidos-indicador__rotulo">Pedidos recebidos</span>
+        <strong>{{ total_pedidos }}</strong>
+        <span class="pedidos-indicador__nota">Em todos os status</span>
+      </article>
+      <article class="pedidos-indicador">
+        <span class="pedidos-indicador__rotulo">Zona em destaque</span>
+        <strong>{{ zona_lider|default:"—" }}</strong>
+        <span class="pedidos-indicador__nota">Maior faturamento em entregas</span>
+      </article>
+    </section>
+    <p class="pedidos-aviso">Os valores são estimados com os preços atuais do cardápio; alterações de preço podem mudar o total de pedidos antigos.</p>
+
+    <section class="pedidos-grafico cartao" aria-labelledby="pedidos-grafico-titulo">
+      <div class="pedidos-secao-cabecalho">
+        <div>
+          <p class="pedidos-sobretitulo">Distribuição de entregas</p>
+          <h2 id="pedidos-grafico-titulo">Faturamento por zona</h2>
+        </div>
+        <span class="pedidos-grafico__legenda"><span aria-hidden="true"></span> Valor das vendas</span>
+      </div>
+      <div class="pedidos-zonas">
+        {% for zona in vendas_por_zona %}
+          <div class="pedidos-zona">
+            <div class="pedidos-zona__dados">
+              <strong>{{ zona.nome }}</strong>
+              <span>R$ {{ zona.total|floatformat:2 }} <small>· {{ zona.pedidos }} pedido{{ zona.pedidos|pluralize }}</small></span>
+            </div>
+            <div
+              class="pedidos-zona__trilho"
+              role="img"
+              aria-label="{{ zona.nome }}: R$ {{ zona.total|floatformat:2 }} em {{ zona.pedidos }} pedido{{ zona.pedidos|pluralize }}"
+            >
+              <span style="width: {{ zona.percentual }}%"></span>
+            </div>
+          </div>
+        {% empty %}
+          <p class="suave">Ainda não há entregas para exibir no gráfico.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="pedidos-listagem" aria-labelledby="pedidos-listagem-titulo">
+      <div class="pedidos-secao-cabecalho">
+        <div>
+          <p class="pedidos-sobretitulo">Gestão de encomendas</p>
+          <h2 id="pedidos-listagem-titulo">Pedidos da loja</h2>
+        </div>
+      </div>
+
+      <form method="get" action="{% url 'pedidos' %}" class="pedidos-filtros" data-pedidos-filtro>
+        <label>
+          <span>Status da entrega</span>
+          <select name="status">
+            <option value="">Todos os status</option>
+            {% for valor, rotulo in status_choices %}
+              <option value="{{ valor }}" {% if status_selecionado == valor %}selected{% endif %}>{{ rotulo }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span>Zona</span>
+          <select name="zona">
+            <option value="">Todas as zonas</option>
+            {% for valor, rotulo in zona_choices %}
+              <option value="{{ valor }}" {% if zona_selecionada == valor %}selected{% endif %}>{{ rotulo }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <span>Ordenar por</span>
+          <select name="ordenar">
+            <option value="data_desc" {% if ordenar == "data_desc" %}selected{% endif %}>Data: mais recente primeiro</option>
+            <option value="data_asc" {% if ordenar == "data_asc" %}selected{% endif %}>Data: mais antigo primeiro</option>
+            <option value="az" {% if ordenar == "az" %}selected{% endif %}>Cliente: A–Z</option>
+          </select>
+        </label>
+        <div class="pedidos-filtros__acoes">
+          <button type="submit" class="btn">Filtrar</button>
+          <a class="btn btn--secundario" href="{% url 'pedidos' %}">Limpar</a>
+        </div>
+      </form>
+
+      <div class="pedidos-tabela-wrap">
+        <table class="tabela pedidos-tabela">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cliente e produtos</th>
+              <th>Data do pedido</th>
+              <th>Data de entrega</th>
+              <th>Forma</th>
+              <th>Zona</th>
+              <th>Total</th>
+              <th>Status da entrega</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pedido in pedidos %}
+              <tr>
+                <td data-label="#"> {{ pedido.pk }}</td>
+                <td data-label="Cliente e produtos">
+                  <strong>{{ pedido.nome }}</strong>
+                  <ul class="pedidos-itens">
+                    {% for item in pedido.itens.all %}
+                      <li>{{ item.quantidade }} × {{ item.produto.nome }}{% if item.kg %} ({{ item.get_kg_display }}){% endif %}</li>
+                    {% empty %}
+                      <li>Nenhum produto informado.</li>
+                    {% endfor %}
+                  </ul>
+                </td>
+                <td data-label="Data do pedido">{{ pedido.criado_em|date:"d/m/Y H:i" }}</td>
+                <td data-label="Data de entrega">{{ pedido.data_entrega|date:"d/m/Y" }}</td>
+                <td data-label="Forma">{{ pedido.get_forma_display }}</td>
+                <td data-label="Zona">{% if pedido.forma == "entrega" %}{{ pedido.get_zona_display|default:"—" }}{% else %}Retirada{% endif %}</td>
+                <td data-label="Total" class="pedidos-tabela__total">R$ {{ pedido.total_calculado|floatformat:2 }}</td>
+                <td data-label="Status da entrega">
+                  <form method="post" action="{% url 'pedidos' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" class="pedidos-status-form" data-pedidos-status>
+                    {% csrf_token %}
+                    <input type="hidden" name="pedido" value="{{ pedido.pk }}">
+                    <label class="pedidos-sr-only" for="status-pedido-{{ pedido.pk }}">Status do pedido {{ pedido.pk }}</label>
+                    <select id="status-pedido-{{ pedido.pk }}" name="status_entrega">
+                      {% for valor, rotulo in status_choices %}
+                        <option value="{{ valor }}" {% if pedido.status_entrega == valor %}selected{% endif %}>{{ rotulo }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn--secundario">Salvar</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="8" class="suave pedidos-vazio">Nenhum pedido corresponde aos filtros.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>

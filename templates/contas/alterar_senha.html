@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}Alterar senha · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <div class="cartao form" style="margin: 0 auto;">
+      <h1>Alterar senha</h1>
+      <form method="post">
+        {% csrf_token %}
+        {% for campo in form %}
+          <div class="campo">
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+            {% if campo.help_text %}<p class="ajuda">{{ campo.help_text }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <div class="acoes-encomenda">
+          <button type="submit" class="btn">Salvar nova senha</button>
+          <a href="{% url 'minha_conta' %}" class="btn btn--secundario">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

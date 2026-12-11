@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titulo %}Criar conta · Doce Lia{% endblock %}
+
+{% block conteudo %}
+<section class="secao">
+  <div class="container">
+    <div class="cartao form" style="margin: 0 auto;">
+      <h1>Criar conta</h1>
+      <p class="suave">Salve seus dados para facilitar suas próximas encomendas.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for campo in form %}
+          <div class="campo">
+            {{ campo.label_tag }}
+            {{ campo }}
+            {{ campo.errors }}
+            {% if campo.help_text %}<p class="ajuda">{{ campo.help_text }}</p>{% endif %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn">Criar conta</button>
+      </form>
+      <p>Já tem cadastro? <a href="{% url 'login' %}">Entrar</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

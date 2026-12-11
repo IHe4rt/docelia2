@@ -1,0 +1,79 @@
+<div id="carrinho-conteudo">
+  <div class="carrinho__cabecalho">
+    <h1>Seu carrinho</h1>
+    <a href="{% url 'cardapio' %}" class="btn btn--secundario">Adicionar mais produtos</a>
+  </div>
+
+  {% if itens %}
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th>Produto e personalização</th>
+          <th>Subtotal</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in itens %}
+          <tr>
+            <td>
+              <strong>{{ item.produto.nome }}</strong>
+              <form method="post" action="{% url 'carrinho' %}" class="carrinho__editar" data-cart-page-form data-preservar-encomenda>
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="atualizar">
+                <input type="hidden" name="produto" value="{{ item.produto.pk }}">
+                <label>
+                  <span>Quantidade</span>
+                  <input type="number" name="quantidade" value="{{ item.qtd }}" min="1" max="50">
+                </label>
+                <label>
+                  <span>Sabor</span>
+                  <input type="text" name="sabor" value="{{ item.sabor }}" maxlength="50">
+                </label>
+                <button type="submit" class="btn btn--secundario">Salvar item</button>
+              </form>
+            </td>
+            <td>R$ {{ item.subtotal|floatformat:2 }}</td>
+            <td>
+              <form method="post" action="{% url 'carrinho' %}" data-cart-page-form data-preservar-encomenda>
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="remover">
+                <input type="hidden" name="produto" value="{{ item.produto.pk }}">
+                <button type="submit" class="btn btn--secundario">Remover</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">Total dos produtos</th>
+          <th colspan="2">R$ {{ total|floatformat:2 }}</th>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="cartao carrinho__checkout">
+      <form method="post" action="{% url 'carrinho' %}" class="form" data-cart-page-form>
+        {% csrf_token %}
+        <h2>Dados para a encomenda</h2>
+        <p>As quantidades e os produtos já foram definidos no carrinho.</p>
+
+        {% if form.non_field_errors %}
+          {% for erro in form.non_field_errors %}
+            <div class="alerta alerta--erro">{{ erro }}</div>
+          {% endfor %}
+        {% endif %}
+
+        {% include "loja/partials/_encomenda_campos.html" with form=form omitir_itens=True id_prefix="carrinho" %}
+
+        <div class="acoes-encomenda">
+          <button type="submit" name="acao" value="finalizar" class="btn">Finalizar encomenda</button>
+          <button type="submit" name="acao" value="esvaziar" class="btn btn--secundario" formnovalidate>Esvaziar carrinho</button>
+        </div>
+      </form>
+    </div>
+  {% else %}
+    <p>Seu carrinho está vazio. Escolha produtos no <a href="{% url 'cardapio' %}">cardápio</a>.</p>
+  {% endif %}
+</div>
