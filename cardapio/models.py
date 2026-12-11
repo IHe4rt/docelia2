@@ -4,7 +4,6 @@ from django.dispatch import receiver
 
 from .choices import Categoria
 
-meu nome é claudia
 
 class Produto(models.Model):
     nome = models.CharField("nome", max_length=80)
