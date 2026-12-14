@@ -9,6 +9,10 @@ from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic import FormView, TemplateView, UpdateView
 
+from cardapio.choices import Categoria
+from loja.models import Encomenda
+from loja.regras import total_pedido
+
 from .forms import CadastroForm, EnderecoForm, PerfilContaForm
 from .models import Endereco
 
@@ -31,6 +35,26 @@ class MinhaContaView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["enderecos"] = Endereco.objects.filter(usuario=self.request.user)
+        pedidos = list(
+            Encomenda.objects.filter(usuario=self.request.user)
+            .prefetch_related("itens__produto")
+            .order_by("-criado_em", "-pk")
+        )
+        context["pedidos_historico"] = []
+        for pedido in pedidos:
+            itens = list(pedido.itens.all())
+            total = total_pedido(pedido)
+            pedido.total_formatado = f"R$ {total:.2f}".replace(".", ",")
+            context["pedidos_historico"].append(
+                {
+                    "pedido": pedido,
+                    "repetir_no_carrinho": bool(itens)
+                    and all(
+                        item.produto.categoria != Categoria.FESTA
+                        for item in itens
+                    ),
+                }
+            )
         context["perfil_form"] = kwargs.get("perfil_form") or PerfilContaForm(
             instance=self.request.user
         )

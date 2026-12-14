@@ -6,29 +6,19 @@
 <section class="secao">
   <div class="container">
     <h1>Fazer uma encomenda</h1>
-    <p>Versão com <b>Django Forms</b>: os campos vêm do <code>loja/forms.py</code>. Bolo de festa: 3 dias antes (5 em maio e junho). Nunca para hoje.</p>
+    <p>Preencha os dados em etapas e confira os custos antes de enviar. Bolos de festa precisam de antecedência.</p>
 
-    {# method="post": os dados vão no corpo da requisição, fora do endereço #}
-    <div class="encomenda__layout{% if not user.is_authenticated %} encomenda__layout--sem-historico{% endif %}">
+    <div class="encomenda__layout">
       <form method="post" id="encomenda-form" class="form cartao encomenda__form" data-encomenda-form novalidate>
-        {# A ficha do CSRF: sem ela, o Django responde 403 #}
         {% csrf_token %}
 
         {% include "loja/partials/_encomenda_campos_form.html" with form=form %}
 
-        <div class="acoes-encomenda">
+        <div class="acoes-encomenda" data-encomenda-finalizar>
           <button type="submit" class="btn">Enviar encomenda</button>
           <a href="{% url 'carrinho' %}" class="btn btn--secundario">Ver carrinho</a>
         </div>
       </form>
-
-      {% if user.is_authenticated %}
-        <aside class="cartao encomenda__historico">
-          <h2>Histórico de pedidos</h2>
-          <p>Consulte seus pedidos anteriores e repita um pedido quando quiser.</p>
-          {% include "loja/partials/_historico_encomendas.html" %}
-        </aside>
-      {% endif %}
     </div>
 
     <div id="confirmacao-pedido-host">

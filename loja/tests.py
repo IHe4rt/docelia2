@@ -158,6 +158,11 @@ class EncomendaComFormTests(TestCase):
         self.assertContains(response, "Ver carrinho")
         self.assertContains(response, 'data-telefone-mask="true"')
         self.assertContains(response, 'inputmode="numeric"')
+        self.assertContains(response, 'data-etapa-painel="1"')
+        self.assertContains(response, 'data-etapa-painel="2"')
+        self.assertContains(response, 'data-etapa-painel="3"')
+        self.assertContains(response, 'data-preco="12.00"')
+        self.assertContains(response, "Cálculo dos produtos")
         self.assertEqual(
             set(response.context["form"].fields),
             {
@@ -218,7 +223,7 @@ class EncomendaComFormTests(TestCase):
         self.assertEqual(item.quantidade, 2)
         self.assertIsNotNone(encomenda.criado_em)
 
-    def test_post_de_encomenda_por_ajax_mantem_a_pagina_e_atualiza_historico(self):
+    def test_post_de_encomenda_por_ajax_mantem_a_pagina_e_atualiza_formulario(self):
         response = self.client.post(
             reverse("encomenda"),
             {
@@ -240,7 +245,7 @@ class EncomendaComFormTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["message_type"], "success")
         self.assertIn("id=\"encomenda-campos\"", response.json()["form_html"])
-        self.assertIn("historico-pedidos-conteudo", response.json()["history_html"])
+        self.assertNotIn("history_html", response.json())
         self.assertEqual(Encomenda.objects.count(), 1)
 
     def test_encomenda_invalida_por_ajax_mantem_erros_no_formulario(self):
@@ -298,6 +303,7 @@ class EncomendaComFormTests(TestCase):
         )
         self.assertContains(resposta, "data-endereco-opcao")
         self.assertContains(resposta, 'data-endereco-padrao-opcao="true"')
+        self.assertContains(resposta, 'data-zona="2"')
         self.assertContains(resposta, "Rua das Flores, 10")
         self.assertContains(resposta, 'data-endereco-padrao hidden')
 

@@ -76,5 +76,25 @@
         gsap.to(element, { scale: 1, duration: 0.2, ease: "power2.out", overwrite: "auto" });
       });
     });
+
+    document.querySelectorAll("[data-perspectiva]").forEach((element) => {
+      element.addEventListener("mousemove", (event) => {
+        const bounds = element.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        element.style.setProperty("--rotacao-x", `${-y * 10}deg`);
+        element.style.setProperty("--rotacao-y", `${x * 12}deg`);
+        element.style.setProperty("--deslocamento-x", `${x * 8}px`);
+        element.style.setProperty("--deslocamento-y", `${y * 8}px`);
+      });
+
+      element.addEventListener("mouseleave", () => {
+        element.style.setProperty("--rotacao-x", "0deg");
+        element.style.setProperty("--rotacao-y", "0deg");
+        element.style.setProperty("--deslocamento-x", "0px");
+        element.style.setProperty("--deslocamento-y", "0px");
+      });
+    });
   }
 })();

@@ -19,7 +19,7 @@ from contas.models import Endereco
 from .carrinho import Carrinho, QUANTIDADE_MAXIMA, soma_dos_itens
 from .forms import CHAVE_RASCUNHO_ENCOMENDA, EncomendaForm
 from .models import Encomenda
-from .regras import total_encomenda
+from .regras import TAXAS, total_pedido
 
 # O cookie de zona legado é removido quando o usuário recusa a preferência.
 COOKIE_AVISO = "aviso_cookies"    # a resposta ao aviso: "sim" ou "nao"
@@ -208,29 +208,25 @@ class EncomendaView(FormView):
         ).first()
         if produto is not None:
             initial["produto"] = produto
+            sabor = self.request.GET.get("sabor", "").strip()
+            if sabor:
+                initial["sabor"] = sabor
+            try:
+                quantidade = int(self.request.GET.get("quantidade", ""))
+            except (TypeError, ValueError):
+                quantidade = 0
+            if 1 <= quantidade <= 50:
+                initial["quantidade"] = quantidade
         return initial
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if self.request.user.is_authenticated:
-            pedidos = list(
-                Encomenda.objects.filter(usuario=self.request.user)
-                .prefetch_related("itens__produto")
-                .order_by("-criado_em", "-pk")
-            )
-            context["pedidos_historico"] = [
-                {
-                    "pedido": pedido,
-                    "repetir_no_carrinho": bool(pedido.itens.all())
-                    and all(
-                        item.produto.categoria != Categoria.FESTA
-                        for item in pedido.itens.all()
-                    ),
-                }
-                for pedido in pedidos
-            ]
-        else:
-            context["pedidos_historico"] = ()
+        context.update(
+            {
+                f"taxa_zona_{zona}": valor
+                for zona, valor in TAXAS.items()
+            }
+        )
         context["mostrar_confirmacao_pedido"] = False
         return context
 
@@ -260,11 +256,6 @@ class EncomendaView(FormView):
                 {
                     "form_html": render_to_string(
                         "loja/partials/_encomenda_campos_form.html",
-                        {"form": context["form"]},
-                        request=self.request,
-                    ),
-                    "history_html": render_to_string(
-                        "loja/partials/_historico_encomendas.html",
                         context,
                         request=self.request,
                     ),
@@ -277,11 +268,12 @@ class EncomendaView(FormView):
 
     def form_invalid(self, form):
         if self.request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            context = self.get_context_data(form=form)
             return JsonResponse(
                 {
                     "form_html": render_to_string(
                         "loja/partials/_encomenda_campos_form.html",
-                        {"form": form},
+                        context,
                         request=self.request,
                     ),
                     "message": "Confira os dados da encomenda.",
@@ -356,16 +348,7 @@ class PedidosView(LoginRequiredMixin, UserPassesTestMixin, ListView):
 
     @staticmethod
     def calcular_total(pedido):
-        itens = [
-            {
-                "preco": item.produto.preco,
-                "quantidade": item.quantidade,
-                "kg": Decimal(item.kg) if item.kg else None,
-            }
-            for item in pedido.itens.all()
-        ]
-        zona = int(pedido.zona) if pedido.zona.isdigit() else None
-        return total_encomenda(itens, pedido.forma, zona)
+        return total_pedido(pedido)
 
     def post(self, request, *args, **kwargs):
         try:

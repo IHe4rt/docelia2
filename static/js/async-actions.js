@@ -121,13 +121,6 @@
       const host = document.querySelector("#confirmacao-pedido-host");
       if (host) host.replaceChildren();
     }
-    if (resultado.history_html) {
-      trocarConteudo(
-        "#historico-pedidos-conteudo",
-        resultado.history_html,
-        resultado.focoAntes,
-      );
-    }
     if (resultado.confirmation_html) {
       const host = document.querySelector("#confirmacao-pedido-host");
       if (host) {
@@ -143,10 +136,10 @@
       atualizarUrlRepeticao(resultado.repeat_id);
       trazerFormularioEncomendaParaVista();
     }
-    if (resultado.message_type === "success" && resultado.history_html) {
+    if (resultado.message_type === "success" && resultado.form_html) {
       limparUrlRepeticao();
       document
-        .querySelector('#encomenda-form button[type="submit"]')
+        .querySelector('#encomenda-campos [data-etapa-painel="1"] [data-etapa-proxima]')
         ?.focus({ preventScroll: true });
     }
     mostrarMensagem(resultado);

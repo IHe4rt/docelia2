@@ -22,6 +22,10 @@ class CardapioView(TemplateView):
                 "produtos": produtos,
                 "categorias": Categoria.choices,
                 "categoria": categoria,
+                "combo_produto": Produto.objects.filter(
+                    disponivel=True,
+                    categoria=Categoria.FESTA,
+                ).order_by("nome").first(),
             }
         )
         return context

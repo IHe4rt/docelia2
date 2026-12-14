@@ -26,6 +26,34 @@ class ProdutoComPreco(forms.ModelChoiceField):
         return f"{produto.nome} · {produto.preco_formatado()} / {produto.unidade}"
 
 
+class ProdutoSelect(forms.Select):
+    def create_option(
+        self,
+        name,
+        value,
+        label,
+        selected,
+        index,
+        subindex=None,
+        attrs=None,
+    ):
+        option = super().create_option(
+            name,
+            value,
+            label,
+            selected,
+            index,
+            subindex=subindex,
+            attrs=attrs,
+        )
+        produto = getattr(value, "instance", None)
+        if produto is not None:
+            option["attrs"]["data-preco"] = str(produto.preco)
+            option["attrs"]["data-unidade"] = produto.unidade
+            option["attrs"]["data-categoria"] = produto.categoria
+        return option
+
+
 class EncomendaForm(forms.Form):
     nome = forms.CharField(
         label="Nome",
@@ -55,6 +83,7 @@ class EncomendaForm(forms.Form):
         label="Produto",
         empty_label=None,
         queryset=Produto.objects.filter(disponivel=True).order_by("nome"),
+        widget=ProdutoSelect,
     )
     sabor = forms.CharField(
         label="Sabor",

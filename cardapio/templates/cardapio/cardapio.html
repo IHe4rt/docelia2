@@ -7,9 +7,85 @@
 {% block conteudo %}
 <section class="secao">
   <div class="container">
-    <header class="cardapio-cabecalho">
-      <span class="secao__sobretitulo">Feito para adoçar seu dia</span>
-      <h1>Cardápio</h1>
+    <section class="promocoes" data-carousel aria-label="Promoções e combos">
+      <div class="promocoes__viewport">
+        <div class="promocoes__trilha" data-carousel-track>
+          <article class="promocao promocao--principal" aria-label="Combo de fatias">
+            <div class="promocao__conteudo">
+              <span class="promocao__selo">Promoção especial</span>
+              <h2>4 fatias de felicidade</h2>
+              <p>Escolha seus sabores favoritos e leve um combo preparado com carinho.</p>
+              {% if combo_produto %}
+                <a class="btn" href="{% url 'encomenda' %}?produto={{ combo_produto.pk }}&quantidade=4&sabor=Chocolate%2C%20Lim%C3%A3o%2C%20Morango%20e%20Leite%20Ninho">Montar meu combo <span aria-hidden="true">→</span></a>
+              {% endif %}
+            </div>
+            <figure class="promocao__imagem">
+              <img src="{% static 'img/hero-doces.jpg' %}" alt="Bolo artesanal de chocolate">
+            </figure>
+          </article>
+
+          <article class="promocao promocao--potes" aria-label="Bolo de pote em dobro">
+            <div class="promocao__conteudo">
+              <span class="promocao__selo">Mais sabor</span>
+              <h2>Leve dois, provoque o terceiro</h2>
+              <p>Combinações cremosas de bolo de pote para adoçar qualquer momento.</p>
+              <a class="btn btn--secundario" href="{% url 'cardapio' %}?categoria=pote">Ver sabores <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="promocao__icone" aria-hidden="true">
+              <img src="{% static 'img/pote.svg' %}" alt="">
+            </figure>
+          </article>
+
+          <article class="promocao promocao--montagem" aria-label="Monte seu combo de fatias">
+            <div class="promocao__conteudo">
+              <span class="promocao__selo">Monte do seu jeito</span>
+              <h2>Monte suas 4 fatias</h2>
+              <p>Escolha seus sabores. Com 2 sabores escolhidos, você ganha mais 2 fatias surpresa.</p>
+              <p><strong id="combo-contador">4 sabores selecionados</strong></p>
+              <div class="combo-sabores" data-combo-sabores aria-label="Sabores do combo">
+                <button type="button" class="combo-sabor" data-sabor="Chocolate" aria-pressed="true"><span>Chocolate</span></button>
+                <button type="button" class="combo-sabor" data-sabor="Limão" aria-pressed="true"><span>Limão</span></button>
+                <button type="button" class="combo-sabor" data-sabor="Morango" aria-pressed="true"><span>Morango</span></button>
+                <button type="button" class="combo-sabor" data-sabor="Leite Ninho" aria-pressed="true"><span>Leite Ninho</span></button>
+                <button type="button" class="combo-sabor" data-sabor="Coco" aria-pressed="false"><span>Coco</span></button>
+                <button type="button" class="combo-sabor" data-sabor="Doce de leite" aria-pressed="false"><span>Doce de leite</span></button>
+              </div>
+              {% if combo_produto %}
+                <a class="btn" data-combo-link href="{% url 'encomenda' %}?produto={{ combo_produto.pk }}&quantidade=4&sabor=Chocolate%2C%20Lim%C3%A3o">Adicionar combo <span aria-hidden="true">→</span></a>
+              {% endif %}
+            </div>
+            <aside class="combo-preview" aria-label="Prévia das fatias do combo">
+              <div class="combo-preview__bolo" data-combo-preview role="img" aria-label="Prévia de quatro fatias de bolo">
+                <span class="combo-preview__brilho" aria-hidden="true"></span>
+              </div>
+              <p class="combo-preview__titulo">Seu combo</p>
+              <ol class="combo-preview__fatias" data-combo-slots aria-live="polite">
+                <li>Chocolate</li>
+                <li>Limão</li>
+                <li>Morango</li>
+                <li>Leite Ninho</li>
+              </ol>
+            </aside>
+          </article>
+        </div>
+      </div>
+
+      <div class="promocoes__navegacao">
+        <button class="promocoes__controle promocoes__controle--anterior" type="button" data-carousel-prev aria-label="Promoção anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
+        </button>
+        <div class="promocoes__indicadores" data-carousel-dots aria-label="Escolher promoção"></div>
+        <button class="promocoes__controle promocoes__controle--proxima" type="button" data-carousel-next aria-label="Próxima promoção">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <header class="cardapio-titulo">
+      <div>
+        <span class="secao__sobretitulo">Feito para adoçar seu dia</span>
+        <h1>Cardápio</h1>
+      </div>
       <p class="suave">{{ produtos|length }} delícia{{ produtos|length|pluralize }}{% if categoria %} nesta categoria{% endif %}, {% if produtos|length == 1 %}preparada{% else %}preparadas{% endif %} com afeto e ingredientes selecionados.</p>
     </header>
 

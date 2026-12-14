@@ -1,8 +1,67 @@
-<div id="encomenda-campos">
+<div
+  id="encomenda-campos"
+  data-encomenda-campos
+  data-taxa-zona-1="{{ taxa_zona_1|default:'6.00' }}"
+  data-taxa-zona-2="{{ taxa_zona_2|default:'8.00' }}"
+  data-taxa-zona-3="{{ taxa_zona_3|default:'10.00' }}"
+>
   {% if form.non_field_errors %}
     {% for erro in form.non_field_errors %}
-      <div class="alerta alerta--erro">{{ erro }}</div>
+      <div class="alerta alerta--erro" data-erro-geral>{{ erro }}</div>
     {% endfor %}
   {% endif %}
-  {% include "loja/partials/_encomenda_campos.html" with form=form id_prefix="encomenda" %}
+
+  <div class="encomenda-etapas" data-encomenda-etapas>
+    <ol class="encomenda-etapas__progresso" aria-label="Etapas da encomenda">
+      <li data-etapa-indicador="1" aria-current="step"><span>01</span><span>Seu pedido</span></li>
+      <li data-etapa-indicador="2"><span>02</span><span>Entrega</span></li>
+      <li data-etapa-indicador="3"><span>03</span><span>Revisão</span></li>
+    </ol>
+
+    <section class="encomenda-etapa" data-etapa-painel="1" aria-labelledby="encomenda-etapa-pedido">
+      <h2 id="encomenda-etapa-pedido">O que você vai pedir?</h2>
+      {% include "loja/partials/_encomenda_campos.html" with form=form etapa="pedido" id_prefix="encomenda" %}
+      <div class="encomenda-etapa__controles" data-etapa-controles hidden>
+        <button type="button" class="btn" data-etapa-proxima>Continuar para entrega <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="encomenda-etapa" data-etapa-painel="2" aria-labelledby="encomenda-etapa-entrega">
+      <h2 id="encomenda-etapa-entrega">Como e quando receber?</h2>
+      {% include "loja/partials/_encomenda_campos.html" with form=form etapa="entrega" id_prefix="encomenda" %}
+      <div class="encomenda-etapa__controles" data-etapa-controles hidden>
+        <button type="button" class="btn btn--secundario" data-etapa-anterior><span aria-hidden="true">←</span> Voltar</button>
+        <button type="button" class="btn" data-etapa-proxima>Revisar valores <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="encomenda-etapa" data-etapa-painel="3" aria-labelledby="encomenda-etapa-revisao">
+      <h2 id="encomenda-etapa-revisao">Revise sua encomenda</h2>
+      <div class="encomenda-resumo" data-resumo-pedido aria-live="polite">
+        <p class="encomenda-resumo__item" data-resumo-itens>Selecione um produto para ver o resumo.</p>
+        <dl>
+          <div>
+            <dt>Cálculo dos produtos</dt>
+            <dd data-resumo-calculo>—</dd>
+          </div>
+          <div>
+            <dt>Subtotal dos produtos</dt>
+            <dd data-resumo-subtotal>—</dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd data-resumo-entrega>—</dd>
+          </div>
+          <div class="encomenda-resumo__total">
+            <dt>Total do pedido</dt>
+            <dd data-resumo-total>—</dd>
+          </div>
+        </dl>
+        <p class="encomenda-resumo__nota">O subtotal considera o preço do produto, a quantidade e, quando aplicável, o peso escolhido. A taxa de entrega varia conforme a zona; retirada não tem taxa.</p>
+      </div>
+      <div class="encomenda-etapa__controles" data-etapa-controles hidden>
+        <button type="button" class="btn btn--secundario" data-etapa-anterior><span aria-hidden="true">←</span> Alterar dados</button>
+      </div>
+    </section>
+  </div>
 </div>

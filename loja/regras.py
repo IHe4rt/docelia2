@@ -44,3 +44,16 @@ def total_encomenda(itens, forma, zona):
     for item in itens:
         total = total + preco_item(item["preco"], item["quantidade"], item["kg"])
     return total
+
+
+def total_pedido(pedido):
+    itens = [
+        {
+            "preco": item.produto.preco,
+            "quantidade": item.quantidade,
+            "kg": Decimal(item.kg) if item.kg else None,
+        }
+        for item in pedido.itens.all()
+    ]
+    zona = int(pedido.zona) if pedido.zona.isdigit() else None
+    return total_encomenda(itens, pedido.forma, zona)

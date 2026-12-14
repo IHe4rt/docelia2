@@ -5,10 +5,10 @@
         {% with pedido=registro.pedido %}
           <article class="encomenda__historico-pedido">
             <h3>Pedido #{{ pedido.pk }}</h3>
-            <p>
-              {{ pedido.criado_em|date:"d/m/Y" }} ·
-              {{ pedido.get_status_entrega_display }}
-            </p>
+            <div class="encomenda__historico-meta">
+              <span>{{ pedido.criado_em|date:"d/m/Y" }}</span>
+              <span class="encomenda__status encomenda__status--{{ pedido.status_entrega }}">{{ pedido.get_status_entrega_display }}</span>
+            </div>
             <ul>
               {% for item in pedido.itens.all %}
                 <li>
@@ -20,6 +20,16 @@
                 <li>Este pedido não tem itens.</li>
               {% endfor %}
             </ul>
+            <dl class="encomenda__historico-total">
+              <div>
+                <dt>Entrega</dt>
+                <dd>{% if pedido.forma == "entrega" %}{{ pedido.get_zona_display }}{% else %}Retirada na loja{% endif %}</dd>
+              </div>
+              <div class="encomenda__historico-total-geral">
+                <dt>Total do pedido</dt>
+                <dd>{{ pedido.total_formatado }}</dd>
+              </div>
+            </dl>
             <form
               method="post"
               action="{% url 'repetir_pedido' pedido.pk %}"

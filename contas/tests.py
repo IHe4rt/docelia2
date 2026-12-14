@@ -60,7 +60,56 @@ class CadastroTests(TestCase):
         self.assertEqual(resposta_conta.status_code, 200)
         self.assertContains(resposta_conta, endereco.endereco)
         self.assertContains(resposta_conta, "Padrão")
-        self.assertNotContains(resposta_conta, "Histórico de pedidos")
+        self.assertContains(resposta_conta, "Histórico de pedidos")
+
+    def test_historico_da_conta_lista_pedidos_proprios_com_total_e_sem_expor_outros(self):
+        usuario = get_user_model().objects.create_user(
+            username="cliente",
+            password="senha-teste",
+        )
+        outro_usuario = get_user_model().objects.create_user(
+            username="outro",
+            password="senha-teste",
+        )
+        produto = Produto.objects.create(
+            nome="Bolo do histórico",
+            categoria=Categoria.POTE,
+            preco="12.00",
+        )
+        pedido_proprio = Encomenda.objects.create(
+            usuario=usuario,
+            nome="Cliente",
+            telefone="(11) 99999-9999",
+            data_entrega=date.today() + timedelta(days=2),
+            forma="entrega",
+            zona="2",
+            endereco="Rua das Flores, 10",
+        )
+        ItemEncomenda.objects.create(
+            encomenda=pedido_proprio,
+            produto=produto,
+            quantidade=2,
+        )
+        pedido_alheio = Encomenda.objects.create(
+            usuario=outro_usuario,
+            nome="Pedido alheio",
+            telefone="(11) 98888-8888",
+            data_entrega=date.today() + timedelta(days=3),
+            forma="retirada",
+        )
+        self.client.force_login(usuario)
+
+        resposta = self.client.get(reverse("minha_conta"))
+
+        self.assertContains(resposta, f"Pedido #{pedido_proprio.pk}")
+        self.assertContains(resposta, "Bolo do histórico")
+        self.assertContains(resposta, "Zona 2")
+        self.assertContains(resposta, "R$ 32,00")
+        self.assertContains(
+            resposta,
+            reverse("repetir_pedido", args=(pedido_proprio.pk,)),
+        )
+        self.assertNotContains(resposta, f"Pedido #{pedido_alheio.pk}")
 
     def test_usuario_edita_nome_de_usuario_e_telefone(self):
         usuario = get_user_model().objects.create_user(
@@ -231,7 +280,7 @@ class CadastroTests(TestCase):
             404,
         )
 
-    def test_historico_na_encomenda_mostra_somente_pedidos_do_usuario_logado(self):
+    def test_historico_mostra_pedidos_proprios_na_conta_com_total(self):
         usuario = get_user_model().objects.create_user(
             username="cliente",
             password="senha-teste",
@@ -250,7 +299,9 @@ class CadastroTests(TestCase):
             nome="Cliente",
             telefone="(11) 99999-9999",
             data_entrega=date.today() + timedelta(days=2),
-            forma="retirada",
+            forma="entrega",
+            zona="2",
+            endereco="Rua das Flores, 10",
         )
         ItemEncomenda.objects.create(
             encomenda=pedido_proprio,
@@ -266,16 +317,20 @@ class CadastroTests(TestCase):
         )
         self.client.force_login(usuario)
 
-        resposta = self.client.get(reverse("encomenda"))
+        resposta_encomenda = self.client.get(reverse("encomenda"))
+        resposta_conta = self.client.get(reverse("minha_conta"))
 
-        self.assertContains(resposta, f"Pedido #{pedido_proprio.pk}")
-        self.assertContains(resposta, "Bolo do histórico")
+        self.assertNotContains(resposta_encomenda, "Histórico de pedidos")
+        self.assertContains(resposta_conta, f"Pedido #{pedido_proprio.pk}")
+        self.assertContains(resposta_conta, "Bolo do histórico")
+        self.assertContains(resposta_conta, "Zona 2")
+        self.assertContains(resposta_conta, "R$ 32,00")
         self.assertContains(
-            resposta,
+            resposta_conta,
             reverse("repetir_pedido", args=(pedido_proprio.pk,)),
         )
-        self.assertContains(resposta, "data-cart-panel-form")
-        self.assertNotContains(resposta, f"Pedido #{pedido_alheio.pk}")
+        self.assertContains(resposta_conta, "data-cart-panel-form")
+        self.assertNotContains(resposta_conta, f"Pedido #{pedido_alheio.pk}")
 
     def test_cada_usuario_tem_no_maximo_um_endereco_padrao(self):
         usuario = get_user_model().objects.create_user(
