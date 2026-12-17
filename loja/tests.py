@@ -223,11 +223,7 @@ class EncomendaComFormTests(TestCase):
         self.assertEqual(item.quantidade, 2)
         self.assertIsNotNone(encomenda.criado_em)
 
-<<<<<<< Updated upstream
     def test_post_de_encomenda_por_ajax_mantem_a_pagina_e_atualiza_formulario(self):
-=======
-    def test_post_de_encomenda_por_ajax_mantem_a_pagina_sem_historico(self):
->>>>>>> Stashed changes
         response = self.client.post(
             reverse("encomenda"),
             {
@@ -251,17 +247,6 @@ class EncomendaComFormTests(TestCase):
         self.assertIn("id=\"encomenda-campos\"", response.json()["form_html"])
         self.assertNotIn("history_html", response.json())
         self.assertEqual(Encomenda.objects.count(), 1)
-
-    def test_formulario_de_encomenda_apresenta_etapas_e_navegacao_progressiva(self):
-        response = self.client.get(reverse("encomenda"))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'data-encomenda-step')
-        self.assertContains(response, "Seus dados")
-        self.assertContains(response, "Sua encomenda")
-        self.assertContains(response, "Entrega")
-        self.assertContains(response, 'data-step-next')
-        self.assertContains(response, 'data-final-actions')
 
     def test_encomenda_invalida_por_ajax_mantem_erros_no_formulario(self):
         response = self.client.post(

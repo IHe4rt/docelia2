@@ -11,10 +11,7 @@ from django.views.generic import FormView, TemplateView, UpdateView
 
 from cardapio.choices import Categoria
 from loja.models import Encomenda
-<<<<<<< Updated upstream
 from loja.regras import total_pedido
-=======
->>>>>>> Stashed changes
 
 from .forms import CadastroForm, EnderecoForm, PerfilContaForm
 from .models import Endereco
@@ -38,16 +35,11 @@ class MinhaContaView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["enderecos"] = Endereco.objects.filter(usuario=self.request.user)
-<<<<<<< Updated upstream
         pedidos = list(
-=======
-        pedidos = (
->>>>>>> Stashed changes
             Encomenda.objects.filter(usuario=self.request.user)
             .prefetch_related("itens__produto")
             .order_by("-criado_em", "-pk")
         )
-<<<<<<< Updated upstream
         context["pedidos_historico"] = []
         for pedido in pedidos:
             itens = list(pedido.itens.all())
@@ -63,19 +55,6 @@ class MinhaContaView(LoginRequiredMixin, TemplateView):
                     ),
                 }
             )
-=======
-        context["pedidos_historico"] = [
-            {
-                "pedido": pedido,
-                "repetir_no_carrinho": bool(pedido.itens.all())
-                and all(
-                    item.produto.categoria != Categoria.FESTA
-                    for item in pedido.itens.all()
-                ),
-            }
-            for pedido in pedidos
-        ]
->>>>>>> Stashed changes
         context["perfil_form"] = kwargs.get("perfil_form") or PerfilContaForm(
             instance=self.request.user
         )

@@ -33,7 +33,7 @@
             <form
               method="post"
               action="{% url 'repetir_pedido' pedido.pk %}"
-              {% if registro.repetir_no_carrinho %}data-cart-panel-form{% elif not historico_na_conta %}data-repeat-party{% endif %}
+              {% if registro.repetir_no_carrinho %}data-cart-panel-form{% else %}data-repeat-party{% endif %}
             >
               {% csrf_token %}
               <button type="submit" class="btn btn--secundario">Repetir pedido</button>

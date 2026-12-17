@@ -61,7 +61,6 @@ class CadastroTests(TestCase):
         self.assertContains(resposta_conta, endereco.endereco)
         self.assertContains(resposta_conta, "Padrão")
         self.assertContains(resposta_conta, "Histórico de pedidos")
-<<<<<<< Updated upstream
 
     def test_historico_da_conta_lista_pedidos_proprios_com_total_e_sem_expor_outros(self):
         usuario = get_user_model().objects.create_user(
@@ -111,8 +110,6 @@ class CadastroTests(TestCase):
             reverse("repetir_pedido", args=(pedido_proprio.pk,)),
         )
         self.assertNotContains(resposta, f"Pedido #{pedido_alheio.pk}")
-=======
->>>>>>> Stashed changes
 
     def test_usuario_edita_nome_de_usuario_e_telefone(self):
         usuario = get_user_model().objects.create_user(
@@ -283,11 +280,7 @@ class CadastroTests(TestCase):
             404,
         )
 
-<<<<<<< Updated upstream
     def test_historico_mostra_pedidos_proprios_na_conta_com_total(self):
-=======
-    def test_historico_na_conta_mostra_somente_pedidos_do_usuario_logado(self):
->>>>>>> Stashed changes
         usuario = get_user_model().objects.create_user(
             username="cliente",
             password="senha-teste",
@@ -298,7 +291,7 @@ class CadastroTests(TestCase):
         )
         produto = Produto.objects.create(
             nome="Bolo do histórico",
-            categoria=Categoria.FESTA,
+            categoria=Categoria.POTE,
             preco="12.00",
         )
         pedido_proprio = Encomenda.objects.create(
@@ -324,12 +317,8 @@ class CadastroTests(TestCase):
         )
         self.client.force_login(usuario)
 
-<<<<<<< Updated upstream
         resposta_encomenda = self.client.get(reverse("encomenda"))
         resposta_conta = self.client.get(reverse("minha_conta"))
-=======
-        resposta = self.client.get(reverse("minha_conta"))
->>>>>>> Stashed changes
 
         self.assertNotContains(resposta_encomenda, "Histórico de pedidos")
         self.assertContains(resposta_conta, f"Pedido #{pedido_proprio.pk}")
@@ -340,15 +329,8 @@ class CadastroTests(TestCase):
             resposta_conta,
             reverse("repetir_pedido", args=(pedido_proprio.pk,)),
         )
-<<<<<<< Updated upstream
         self.assertContains(resposta_conta, "data-cart-panel-form")
         self.assertNotContains(resposta_conta, f"Pedido #{pedido_alheio.pk}")
-=======
-        self.assertNotContains(resposta, "data-repeat-party")
-        self.assertNotContains(resposta, f"Pedido #{pedido_alheio.pk}")
-        resposta_encomenda = self.client.get(reverse("encomenda"))
-        self.assertNotContains(resposta_encomenda, "Histórico de pedidos")
->>>>>>> Stashed changes
 
     def test_cada_usuario_tem_no_maximo_um_endereco_padrao(self):
         usuario = get_user_model().objects.create_user(

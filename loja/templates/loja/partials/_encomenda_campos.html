@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 {% for campo in form %}
   {% if not omitir_itens or campo.name != "produto" and campo.name != "quantidade" and campo.name != "sabor" %}
     {% if not etapa or etapa == "pedido" and campo.name in "produto,sabor,quantidade,kg,sem_lactose" or etapa == "entrega" and campo.name in "nome,telefone,data_entrega,forma,opcao_endereco,apelido_endereco,endereco_padrao,zona,endereco" %}
@@ -73,73 +72,8 @@
         {{ campo }}
         {{ campo.errors }}
         {% if campo.help_text %}<p class="ajuda">{{ campo.help_text }}</p>{% endif %}
-=======
-{% if etapas %}
-  <div class="encomenda-etapas" data-encomenda-steps>
-    <nav class="encomenda-etapas__progresso" aria-label="Etapas da encomenda" data-step-progress hidden>
-      {% for numero in "123" %}
-        <span class="encomenda-etapas__marcador" data-step-marker="{{ forloop.counter }}">{{ forloop.counter }}</span>
-      {% endfor %}
-      <span class="encomenda-etapas__contador" data-step-counter aria-live="polite"></span>
-    </nav>
-
-    <section class="encomenda-etapas__etapa" data-encomenda-step aria-labelledby="encomenda-etapa-1">
-      <h2 id="encomenda-etapa-1" tabindex="-1">Seus dados</h2>
-      <p class="encomenda-etapas__descricao">Como podemos identificar e entrar em contato com você?</p>
-      {% for campo in form %}
-        {% if campo.name == "nome" or campo.name == "telefone" or campo.name == "data_entrega" %}
-          {% include "loja/partials/_encomenda_campo.html" with campo=campo %}
-        {% endif %}
-      {% endfor %}
-      <div class="encomenda-etapas__acoes">
-        <button type="button" class="btn" data-step-next hidden>Continuar</button>
->>>>>>> Stashed changes
       </div>
-    </section>
-
-    <section class="encomenda-etapas__etapa" data-encomenda-step aria-labelledby="encomenda-etapa-2">
-      <h2 id="encomenda-etapa-2" tabindex="-1">Sua encomenda</h2>
-      <p class="encomenda-etapas__descricao">Escolha o produto e personalize os detalhes.</p>
-      {% for campo in form %}
-        {% if campo.name == "produto" or campo.name == "sabor" or campo.name == "quantidade" or campo.name == "kg" or campo.name == "sem_lactose" %}
-          {% include "loja/partials/_encomenda_campo.html" with campo=campo %}
-        {% endif %}
-      {% endfor %}
-      <div class="encomenda-etapas__acoes">
-        <button type="button" class="btn btn--secundario" data-step-previous hidden>Voltar</button>
-        <button type="button" class="btn" data-step-next hidden>Continuar</button>
-      </div>
-    </section>
-
-    <section class="encomenda-etapas__etapa" data-encomenda-step aria-labelledby="encomenda-etapa-3">
-      <h2 id="encomenda-etapa-3" tabindex="-1">Entrega</h2>
-      <p class="encomenda-etapas__descricao">Escolha entre receber em casa ou retirar na loja.</p>
-      {% for campo in form %}
-        {% if campo.name == "forma" %}
-          {% include "loja/partials/_encomenda_campo.html" with campo=campo %}
-        {% elif campo.name == "opcao_endereco" %}
-          <div data-entrega-campo>
-            {% include "loja/partials/_encomenda_campo.html" with campo=campo %}
-          </div>
-        {% elif campo.name == "apelido_endereco" or campo.name == "endereco_padrao" or campo.name == "zona" or campo.name == "endereco" %}
-          {% include "loja/partials/_encomenda_campo.html" with campo=campo entrega=True %}
-        {% endif %}
-      {% endfor %}
-      <div class="encomenda-etapas__acoes">
-        <button type="button" class="btn btn--secundario" data-step-previous hidden>Voltar</button>
-      </div>
-    </section>
-  </div>
-{% else %}
-  {% for campo in form %}
-    {% if not omitir_itens or campo.name != "produto" and campo.name != "quantidade" and campo.name != "sabor" %}
-      {% include "loja/partials/_encomenda_campo.html" with campo=campo id_prefix=id_prefix %}
     {% endif %}
-<<<<<<< Updated upstream
     {% endif %}
   {% endif %}
 {% endfor %}
-=======
-  {% endfor %}
-{% endif %}
->>>>>>> Stashed changes
