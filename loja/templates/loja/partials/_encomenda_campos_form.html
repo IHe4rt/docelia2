@@ -10,6 +10,7 @@
       <div class="alerta alerta--erro" data-erro-geral>{{ erro }}</div>
     {% endfor %}
   {% endif %}
+<<<<<<< Updated upstream
 
   <div class="encomenda-etapas" data-encomenda-etapas>
     <ol class="encomenda-etapas__progresso" aria-label="Etapas da encomenda">
@@ -64,4 +65,7 @@
       </div>
     </section>
   </div>
+=======
+  {% include "loja/partials/_encomenda_campos.html" with form=form id_prefix="encomenda" etapas=True %}
+>>>>>>> Stashed changes
 </div>

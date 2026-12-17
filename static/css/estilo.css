@@ -1354,6 +1354,7 @@ body.carrinho-aberto > .botao-carrinho {
 .encomenda__historico-pedido .btn { padding: var(--esp-2) var(--esp-4); }
 .encomenda__historico-pedido form { margin-top: var(--esp-2); }
 
+<<<<<<< Updated upstream
 .encomenda-etapas {
   display: grid;
   gap: var(--esp-6);
@@ -1380,6 +1381,24 @@ body.carrinho-aberto > .botao-carrinho {
 }
 
 .encomenda-etapas__progresso li > span:first-child {
+=======
+.conta-historico {
+  margin-top: var(--esp-8);
+}
+
+.encomenda-etapas--ativa .encomenda-etapas__etapa[hidden] {
+  display: none;
+}
+
+.encomenda-etapas__progresso {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-6);
+}
+
+.encomenda-etapas__marcador {
+>>>>>>> Stashed changes
   display: grid;
   flex: 0 0 2.25rem;
   width: 2.25rem;
@@ -1387,6 +1406,7 @@ body.carrinho-aberto > .botao-carrinho {
   place-items: center;
   border: 1px solid var(--cor-borda);
   border-radius: 50%;
+<<<<<<< Updated upstream
   background: var(--cor-superficie);
 }
 
@@ -1409,10 +1429,43 @@ body.carrinho-aberto > .botao-carrinho {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+=======
+  color: var(--cor-texto-suave);
+  font-weight: 800;
+}
+
+.encomenda-etapas__marcador--ativo {
+  border-color: var(--cor-principal);
+  background: var(--cor-principal);
+  color: var(--cor-superficie);
+}
+
+.encomenda-etapas__contador {
+  margin-left: var(--esp-2);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-p);
+  font-weight: 700;
+}
+
+.encomenda-etapas__etapa h2 {
+  margin-bottom: var(--esp-2);
+}
+
+.encomenda-etapas__descricao {
+  margin-bottom: var(--esp-6);
+  color: var(--cor-texto-suave);
+}
+
+.encomenda-etapas__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+>>>>>>> Stashed changes
   gap: var(--esp-3);
   margin-top: var(--esp-6);
 }
 
+<<<<<<< Updated upstream
 [data-etapa-painel][hidden],
 [data-etapa-controles][hidden],
 [data-encomenda-finalizar][hidden] {
@@ -1474,6 +1527,41 @@ body.carrinho-aberto > .botao-carrinho {
   margin: var(--esp-4) 0 0;
   color: var(--cor-texto-suave);
   font-size: var(--texto-p);
+=======
+.encomenda-etapas__acoes [hidden],
+.acoes-encomenda[hidden],
+.encomenda-etapas__progresso[hidden] {
+  display: none;
+}
+
+.campo--opcao > label {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: fit-content;
+  margin: 0;
+  cursor: pointer;
+}
+
+.campo--opcao input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--cor-principal);
+}
+
+.encomenda__form {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.encomenda__form .campo {
+  margin-bottom: var(--esp-5);
+}
+
+.encomenda__form .campo input,
+.encomenda__form .campo select {
+  min-height: 3rem;
+>>>>>>> Stashed changes
 }
 
 .confirmacao-pedido {

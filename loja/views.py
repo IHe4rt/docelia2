@@ -221,12 +221,15 @@ class EncomendaView(FormView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+<<<<<<< Updated upstream
         context.update(
             {
                 f"taxa_zona_{zona}": valor
                 for zona, valor in TAXAS.items()
             }
         )
+=======
+>>>>>>> Stashed changes
         context["mostrar_confirmacao_pedido"] = False
         return context
 
@@ -256,7 +259,11 @@ class EncomendaView(FormView):
                 {
                     "form_html": render_to_string(
                         "loja/partials/_encomenda_campos_form.html",
+<<<<<<< Updated upstream
                         context,
+=======
+                        {"form": context["form"]},
+>>>>>>> Stashed changes
                         request=self.request,
                     ),
                     "message": "Encomenda enviada com sucesso!",

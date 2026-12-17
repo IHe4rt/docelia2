@@ -23,6 +23,12 @@
         {% include "loja/partials/_historico_encomendas.html" %}
       </section>
     </div>
+
+    <section class="cartao conta-historico encomenda__historico">
+      <h2>Histórico de pedidos</h2>
+      <p>Consulte seus pedidos anteriores e repita um pedido quando quiser.</p>
+      {% include "loja/partials/_historico_encomendas.html" with historico_na_conta=True %}
+    </section>
   </div>
 </section>
 {% endblock %}
