@@ -1,0 +1,50 @@
+# .github/workflows/ci.yml
+# CI da Doce Lia: roda em todo Pull Request para a main.
+# Se algo quebrar, o PR fica vermelho e não deve ser aceito.
+# O deploy (CD) continua no arquivo que a Azure criou (main_doce-lia-seunome.yml),
+# que roda sozinho quando o PR é aceito (merge) na main.
+
+name: CI - Doce Lia
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Instalar as dependências do requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Conferir o projeto (manage.py check)
+        env:
+          DJANGO_DEBUG: "True"
+        run: python manage.py check
+
+      - name: Conferir se falta migração (makemigrations --check)
+        env:
+          DJANGO_DEBUG: "True"
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Juntar os arquivos estáticos (collectstatic)
+        env:
+          DJANGO_DEBUG: "True"
+        run: python manage.py collectstatic --noinput
+
+      - name: Rodar os testes (manage.py test)
+        env:
+          DJANGO_DEBUG: "True"
+        run: python manage.py test

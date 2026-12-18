@@ -1,0 +1,123 @@
+============================================================
+ UC4 · CI/CD DA DOCE LIA COM PULL REQUEST
+ Como mudar o site no ar do jeito profissional
+============================================================
+
+A IDEIA EM UMA FRASE
+--------------------
+Ninguém mexe direto na main. Toda mudança vai numa BRANCH,
+vira um PULL REQUEST (PR), o robô testa (CI) e, se ficar verde,
+você aceita o PR e o robô publica na Azure (CD).
+
+  branch  ->  Pull Request  ->  CI testa  ->  merge na main  ->  CD publica
+  (sua         (pedido para     (✓ verde      (aceitou)         (o site no ar
+  mudança)     entrar na main)   ou ✗)                           atualiza)
+
+  CI = Integração Contínua: testar automaticamente cada mudança.
+  CD = Entrega Contínua: publicar automaticamente o que foi aceito.
+
+Os dois "robôs" são do GitHub Actions:
+  - ci.yml ...................... o professor entrega; roda em todo PR
+  - main_doce-lia-seunome.yml ... a Azure cria no Centro de Implantação;
+                                  roda quando algo entra na main
+
+
+------------------------------------------------------------
+PARTE 1 · COLOCAR O ROBÔ DE CI NO SEU PROJETO (uma vez só)
+------------------------------------------------------------
+[ ] 1. No VS Code, na raiz do doce-lia-sistema, crie as pastas
+       .github/workflows/   (se já existirem, só entre nelas)
+[ ] 2. Dentro de .github/workflows/ crie o arquivo ci.yml e cole
+       o conteúdo que o professor mandou (arquivo ci.yml).
+[ ] 3. GitHub Desktop: Fetch origin > Pull origin (pega o arquivo
+       que a Azure criou, se já ligou o Centro de Implantação).
+[ ] 4. Summary: Adiciona o CI com testes
+       Commit to main > Push origin
+       (esta é a ÚLTIMA vez que você faz push direto na main)
+[ ] 5. No github.com, aba Actions: aparece "CI - Doce Lia".
+
+O que o CI confere, em ordem:
+  1) instala o requirements.txt      -> falta pacote? quebra aqui
+  2) python manage.py check          -> erro no settings.py? quebra
+  3) makemigrations --check          -> mudou model e esqueceu a migração? quebra
+  4) collectstatic                   -> CSS/imagens com problema? quebra
+  5) python manage.py test           -> algum teste falhou? quebra
+
+
+------------------------------------------------------------
+PARTE 2 · PROTEGER A MAIN (uma vez só, no github.com)
+------------------------------------------------------------
+[ ] 1. github.com/seu-usuario/doce-lia-sistema > Settings > Branches
+       (ou Settings > Rules > Rulesets)
+[ ] 2. Add branch protection rule (ou New ruleset)
+       Branch name pattern: main
+[ ] 3. Marque:
+       [x] Require a pull request before merging
+           (desmarque "Require approvals", você está sozinho no repo)
+       [x] Require status checks to pass before merging
+           -> procure e escolha: testar  (o job do CI)
+[ ] 4. Save changes / Create.
+A partir de agora o GitHub não deixa mudar a main sem PR verde.
+
+
+------------------------------------------------------------
+PARTE 3 · O CICLO DE CADA MUDANÇA (use sempre)
+------------------------------------------------------------
+Exemplo: mudar o texto de boas-vindas da página inicial.
+
+[ ] 1. GitHub Desktop > Current branch > New branch
+       Nome: muda-boas-vindas   (curto, sem acento, com hífen)
+       Create branch (base: main)
+[ ] 2. Faça a mudança no VS Code e teste no seu PC (runserver).
+[ ] 3. GitHub Desktop: Summary "Muda o texto de boas-vindas"
+       Commit to muda-boas-vindas > Publish branch
+[ ] 4. Clique em "Create Pull Request" (abre o github.com).
+       Título: Muda o texto de boas-vindas
+       Descrição: o que mudou e como testar.
+       Create pull request.
+[ ] 5. Espere o CI no próprio PR (1 a 3 minutos):
+         bolinha amarela = rodando
+         ✓ verde = pode aceitar
+         ✗ vermelho = clique em "Details", leia o passo vermelho,
+                      corrija no PC, commit + push na MESMA branch
+                      (o PR atualiza e o CI roda de novo)
+[ ] 6. Verde? "Merge pull request" > "Confirm merge".
+       Depois "Delete branch" (a branch já cumpriu o papel).
+[ ] 7. Aba Actions: agora roda o deploy da Azure
+       (main_doce-lia-seunome.yml). Espere o ✓ verde (5 a 8 min).
+[ ] 8. Abra https://doce-lia-seunome.azurewebsites.net e confira
+       a mudança no ar.
+[ ] 9. GitHub Desktop: volte para a main (Current branch > main)
+       e clique em Fetch origin > Pull origin.
+
+Mudou um model (models.py)?
+  Depois do deploy verde, abra o SSH do seu site na Azure e rode:
+    python manage.py migrate
+
+
+------------------------------------------------------------
+ERROS MAIS COMUNS
+------------------------------------------------------------
+- CI vermelho em "Instalar as dependências":
+    pacote faltando no requirements.txt. Rode pip freeze > requirements.txt.
+- CI vermelho em "makemigrations --check":
+    você mudou um model e não criou a migração.
+    No PC: python manage.py makemigrations, commit e push na branch.
+- CI vermelho em "collectstatic":
+    STATICFILES_DIRS aponta para pasta que não existe.
+- O botão "Merge" não aparece:
+    o CI ainda não terminou ou está vermelho. É de propósito.
+- O deploy não rodou depois do merge:
+    confira se o arquivo da Azure (.github/workflows/main_...yml)
+    está no GitHub. Se não estiver, refaça o Centro de Implantação.
+- "Push rejected" na main:
+    é a proteção funcionando. Crie uma branch e abra um PR.
+
+
+------------------------------------------------------------
+DESAFIO DO DIA
+------------------------------------------------------------
+Faça UM ciclo completo: branch -> PR -> CI verde -> merge ->
+deploy verde -> mudança no ar. Mande no grupo só o link do PR
+aceito (github.com/.../pull/1). Nada de senha ou print com dados.
+============================================================
