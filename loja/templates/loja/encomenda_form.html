@@ -3,13 +3,22 @@
 {% block titulo %}Encomenda · Doce Lia{% endblock %}
 
 {% block conteudo %}
-<section class="secao">
+<section class="secao encomenda-pagina">
   <div class="container">
-    <h1>Fazer uma encomenda</h1>
-    <p>Preencha os dados em etapas e confira os custos antes de enviar. Bolos de festa precisam de antecedência.</p>
+    <header class="encomenda-cabecalho">
+      <div>
+        <span class="encomenda-cabecalho__selo">Feito especialmente para você</span>
+        <h1>Vamos adoçar o seu momento?</h1>
+        <p>Conte-nos o que deseja, escolha a entrega e revise tudo com calma antes de enviar.</p>
+      </div>
+      <div class="encomenda-cabecalho__detalhe" aria-hidden="true">
+        <span>♡</span>
+        <small>feito com carinho</small>
+      </div>
+    </header>
 
     <div class="encomenda__layout">
-      <form method="post" id="encomenda-form" class="form cartao encomenda__form" data-encomenda-form novalidate>
+      <form method="post" id="encomenda-form" class="form encomenda__form" data-encomenda-form novalidate>
         {% csrf_token %}
 
         {% include "loja/partials/_encomenda_campos_form.html" with form=form %}

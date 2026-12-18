@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Bolo de pote</title>
+  <ellipse cx="60" cy="109" rx="31" ry="5" fill="#EBD8D8"/>
+  <path d="M34 49h52v49a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8V49Z" fill="#FFFFFF" stroke="#922B3E" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M37 78h46v17a7 7 0 0 1-7 7H44a7 7 0 0 1-7-7V78Z" fill="#681C2D"/>
+  <path d="M37 65h46v13H37z" fill="#FFF8F5"/>
+  <path d="M37 52h46v13H37z" fill="#E8A6A1"/>
+  <path d="M29 44a5 5 0 0 1 5-5h52a5 5 0 0 1 5 5v8H29v-8Z" fill="#922B3E"/>
+  <path d="M44 40c-2-5 1-10 6-10 0-6 9-9 13-4 5-2 10 2 9 7 4 1 5 5 3 8H44Z" fill="#FFF8F5"/>
+  <circle cx="60" cy="25" r="5" fill="#922B3E"/>
+  <path d="M62 22c1-3 3-4 5-5" fill="none" stroke="#681C2D" stroke-linecap="round" stroke-width="2"/>
+  <path d="M41 58v7m0 22v8" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity=".65" stroke-width="2"/>
+</svg>

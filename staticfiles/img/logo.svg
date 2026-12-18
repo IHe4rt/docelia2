@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Logo da Doce Lia</title>
+  <circle cx="32" cy="32" r="30" fill="#F7E5E5"/>
+  <path d="M24 32c0-7 4-13 10-17m6 17c0-7-2-12-6-17" fill="none" stroke="#681C2D" stroke-linecap="round" stroke-width="3"/>
+  <path d="M33 16c3-7 10-9 16-6-1 7-7 10-16 6Z" fill="#2E7D4F"/>
+  <path d="M24 27c-7 0-11 5-10 12 1 8 6 13 12 13 7 0 10-6 8-13-1-7-5-12-10-12Z" fill="#681C2D"/>
+  <path d="M41 27c-7 0-11 5-10 12 1 8 6 13 12 13 7 0 10-6 8-13-1-7-5-12-10-12Z" fill="#922B3E"/>
+  <ellipse cx="20" cy="36" rx="2.5" ry="4" fill="#FFF8F5" opacity=".8"/>
+  <ellipse cx="37" cy="36" rx="2.5" ry="4" fill="#FFF8F5" opacity=".8"/>
+</svg>

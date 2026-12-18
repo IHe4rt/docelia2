@@ -14,29 +14,43 @@
   <div class="encomenda-etapas" data-encomenda-etapas>
     <ol class="encomenda-etapas__progresso" aria-label="Etapas da encomenda">
       <li data-etapa-indicador="1" aria-current="step"><span>01</span><span>Seu pedido</span></li>
-      <li data-etapa-indicador="2"><span>02</span><span>Entrega</span></li>
-      <li data-etapa-indicador="3"><span>03</span><span>Revisão</span></li>
+      <li data-etapa-indicador="2"><span>02</span><span>Contato</span></li>
+      <li data-etapa-indicador="3"><span>03</span><span>Entrega</span></li>
+      <li data-etapa-indicador="4"><span>04</span><span>Revisão</span></li>
     </ol>
 
     <section class="encomenda-etapa" data-etapa-painel="1" aria-labelledby="encomenda-etapa-pedido">
       <h2 id="encomenda-etapa-pedido">O que você vai pedir?</h2>
+      <p class="encomenda-etapa__descricao">Escolha o doce e os detalhes principais da sua encomenda.</p>
       {% include "loja/partials/_encomenda_campos.html" with form=form etapa="pedido" id_prefix="encomenda" %}
       <div class="encomenda-etapa__controles" data-etapa-controles hidden>
+        <button type="button" class="btn" data-etapa-proxima>Continuar para contato <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="encomenda-etapa" data-etapa-painel="2" aria-labelledby="encomenda-etapa-contato">
+      <h2 id="encomenda-etapa-contato">Como podemos falar com você?</h2>
+      <p class="encomenda-etapa__descricao">Informe os dados que a Dona Lia usará para confirmar o pedido.</p>
+      {% include "loja/partials/_encomenda_campos.html" with form=form etapa="contato" id_prefix="encomenda" %}
+      <div class="encomenda-etapa__controles" data-etapa-controles hidden>
+        <button type="button" class="btn btn--secundario" data-etapa-anterior><span aria-hidden="true">←</span> Voltar</button>
         <button type="button" class="btn" data-etapa-proxima>Continuar para entrega <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
-    <section class="encomenda-etapa" data-etapa-painel="2" aria-labelledby="encomenda-etapa-entrega">
+    <section class="encomenda-etapa" data-etapa-painel="3" aria-labelledby="encomenda-etapa-entrega">
       <h2 id="encomenda-etapa-entrega">Como e quando receber?</h2>
+      <p class="encomenda-etapa__descricao">Defina a data e escolha retirada ou entrega.</p>
       {% include "loja/partials/_encomenda_campos.html" with form=form etapa="entrega" id_prefix="encomenda" %}
       <div class="encomenda-etapa__controles" data-etapa-controles hidden>
         <button type="button" class="btn btn--secundario" data-etapa-anterior><span aria-hidden="true">←</span> Voltar</button>
-        <button type="button" class="btn" data-etapa-proxima>Revisar valores <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn" data-etapa-proxima>Revisar pedido <span aria-hidden="true">→</span></button>
       </div>
     </section>
 
-    <section class="encomenda-etapa" data-etapa-painel="3" aria-labelledby="encomenda-etapa-revisao">
+    <section class="encomenda-etapa" data-etapa-painel="4" aria-labelledby="encomenda-etapa-revisao">
       <h2 id="encomenda-etapa-revisao">Revise sua encomenda</h2>
+      <p class="encomenda-etapa__descricao">Confira os valores e volte a qualquer etapa antes de enviar.</p>
       <div class="encomenda-resumo" data-resumo-pedido aria-live="polite">
         <p class="encomenda-resumo__item" data-resumo-itens>Selecione um produto para ver o resumo.</p>
         <dl>

@@ -1,6 +1,6 @@
 {% for campo in form %}
   {% if not omitir_itens or campo.name != "produto" and campo.name != "quantidade" and campo.name != "sabor" %}
-    {% if not etapa or etapa == "pedido" and campo.name in "produto,sabor,quantidade,kg,sem_lactose" or etapa == "entrega" and campo.name in "nome,telefone,data_entrega,forma,opcao_endereco,apelido_endereco,endereco_padrao,zona,endereco" %}
+    {% if not etapa or etapa == "pedido" and campo.name in "produto,sabor,quantidade,kg,sem_lactose" or etapa == "contato" and campo.name in "nome,telefone" or etapa == "entrega" and campo.name in "data_entrega,forma,opcao_endereco,apelido_endereco,endereco_padrao,zona,endereco" %}
     {% if campo.name == "opcao_endereco" %}
       <fieldset class="campo endereco-selecao">
         <legend>{{ campo.label }}</legend>

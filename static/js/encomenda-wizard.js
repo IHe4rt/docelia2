@@ -16,7 +16,7 @@
       const indicadores = [...campos.querySelectorAll("[data-etapa-indicador]")];
       const acoes = form.querySelector("[data-encomenda-finalizar]");
       const resumo = campos.querySelector("[data-resumo-pedido]");
-      if (paineis.length !== 3 || !acoes || !resumo) return;
+      if (paineis.length !== 4 || !acoes || !resumo) return;
 
       campos.dataset.wizardInicializado = "true";
       let etapaAtual = paineis.findIndex((painel) =>
@@ -123,7 +123,6 @@
         });
         acoes.hidden = etapaAtual !== paineis.length - 1;
         if (etapaAtual === paineis.length - 1) atualizarResumo();
-
         if (rolar) {
           paineis[etapaAtual].querySelector("h2")?.scrollIntoView({
             behavior: prefersReducedMotion ? "auto" : "smooth",
@@ -148,7 +147,7 @@
           peso.setCustomValidity("Escolha o peso do bolo de festa.");
         }
 
-        if (etapaAtual === 1 && campo("forma")?.value === "entrega") {
+        if (etapaAtual === 2 && campo("forma")?.value === "entrega") {
           const opcaoEndereco = form.querySelector("[data-endereco-opcao]:checked");
           const opcoesEndereco = form.querySelector("[data-endereco-opcao]");
           const zonaSalva =
